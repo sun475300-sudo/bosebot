@@ -60,6 +60,8 @@ def validate_faq_categories() -> list[str]:
 
     defined_categories = {cat["code"] for cat in config.get("categories", [])}
     faq_categories = {item["category"] for item in faq_data.get("items", [])}
+    if "LICENSE" in faq_categories:
+        faq_categories.add("PATENT")  # LICENSE는 PATENT의 alias (src/classifier.py)
 
     errors = []
     for cat in defined_categories:
