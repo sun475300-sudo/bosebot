@@ -10,6 +10,8 @@ import os
 import re
 import unittest
 
+import yaml
+
 # Base paths
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA_DIR = os.path.join(BASE_DIR, "data")
@@ -528,7 +530,7 @@ class TestDeploymentFiles(unittest.TestCase):
         self.assertTrue(os.path.isfile(path), "docker-compose.yml not found")
         with open(path, "r", encoding="utf-8") as f:
             content = f.read()
-        self.assertIn("services:", content, "docker-compose.yml missing 'services:' key")
+        self.assertIn("services", yaml.safe_load(content), "docker-compose.yml missing 'services:' key")
 
     def test_nginx_conf_exists(self):
         """nginx.conf must exist in deploy directory."""
