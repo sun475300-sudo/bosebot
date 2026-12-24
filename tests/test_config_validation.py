@@ -110,10 +110,11 @@ class TestFAQDataQuality(unittest.TestCase):
             )
 
     def test_all_categories_valid(self):
-        """Every FAQ item category must be one of the 10 valid categories."""
+        """Every FAQ item category must be defined in the config."""
+        codes = {cat["code"] for cat in _load_chatbot_config()["categories"]}
         for item in self.items:
             self.assertIn(
-                item["category"], VALID_CATEGORIES,
+                item["category"], codes,
                 f"FAQ {item['id']} has invalid category: {item['category']}",
             )
 
@@ -392,7 +393,8 @@ class TestConfigFiles(unittest.TestCase):
         config = _load_chatbot_config()
         config_codes = {cat["code"] for cat in config["categories"]}
         faq = _load_faq()
-        faq_cats = {item["category"] for item in faq["items"]}
+        # PATENT has no FAQ of its own: LICENSE is its alias (src/classifier.py).
+        faq_cats = {item["category"] for item in faq["items"]} | {"PATENT"}
         self.assertEqual(
             faq_cats, config_codes,
             f"Mismatch: FAQ categories {faq_cats - config_codes} not in config, "

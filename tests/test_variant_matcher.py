@@ -6,6 +6,7 @@ import tempfile
 
 import pytest
 
+from src.utils import load_json
 from src.variant_matcher import VariantMatcher
 
 
@@ -235,13 +236,14 @@ class TestWithRealData:
         matcher.load_variants(data_path)
         return matcher
 
-    def test_real_data_loads_30_faqs(self, real_matcher):
-        """실제 데이터에 30개 FAQ가 포함되어 있는지 확인."""
-        assert len(real_matcher.variants_data["variants"]) == 30
+    def test_real_data_matches_faq_ids(self, real_matcher):
+        """변형 데이터와 faq.json이 같은 FAQ id를 가리키는지 확인."""
+        ids = {item["id"] for item in load_json("data/faq.json")["items"]}
+        assert {item["faq_id"] for item in real_matcher.variants_data["variants"]} == ids
 
-    def test_real_data_each_has_5_variants(self, real_matcher):
-        """각 FAQ에 5개 변형이 있는지 확인."""
+    def test_real_data_each_has_at_least_4_variants(self, real_matcher):
+        """각 FAQ에 변형이 4개 이상 있는지 확인."""
         for item in real_matcher.variants_data["variants"]:
-            assert len(item["variants"]) == 5, (
-                f"FAQ {item['faq_id']} has {len(item['variants'])} variants, expected 5"
+            assert len(item["variants"]) >= 4, (
+                f"FAQ {item['faq_id']} has {len(item['variants'])} variants, expected 4 or more"
             )

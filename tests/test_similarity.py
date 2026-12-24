@@ -184,8 +184,8 @@ class TestChatbotTFIDFFallback:
         assert chatbot.tfidf_matcher is not None
         assert isinstance(chatbot.tfidf_matcher, TFIDFMatcher)
 
-    def test_faq_count_50(self):
+    def test_loads_every_faq(self):
         from src.chatbot import BondedExhibitionChatbot
 
         chatbot = BondedExhibitionChatbot()
-        assert len(chatbot.faq_items) == 50
+        assert len(chatbot.faq_items) == len(chatbot.faq_data["items"]) >= 50

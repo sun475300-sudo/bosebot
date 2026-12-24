@@ -211,18 +211,18 @@ class TestEdgeCases:
 # --- Data Integrity ---
 
 class TestDataIntegrity:
-    def test_faq_count_50(self):
+    def test_faq_count_at_least_50(self):
         faq_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "faq.json")
         with open(faq_path, "r", encoding="utf-8") as f:
             data = json.load(f)
-        assert len(data["items"]) == 50
+        assert len(data["items"]) >= 50
 
-    def test_all_10_categories(self):
+    def test_original_10_categories_still_covered(self):
         faq_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "faq.json")
         with open(faq_path, "r", encoding="utf-8") as f:
             data = json.load(f)
         cats = set(item["category"] for item in data["items"])
-        assert len(cats) == 10
+        assert len(cats) >= 10
 
     def test_faq_required_fields(self):
         faq_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "faq.json")
