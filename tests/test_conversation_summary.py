@@ -201,9 +201,9 @@ class TestCategoryDetection:
             {"query": "전시 물품", "answer": ""},
         ]
         categories = summarizer.get_categories_discussed(messages)
-        # LICENSE should appear first since two queries match it
+        # PATENT should appear first since two queries match it
         assert len(categories) >= 1
-        assert categories[0] == "LICENSE"
+        assert categories[0] == "PATENT"
 
     def test_categories_detect_multiple_types(self, summarizer):
         messages = [

@@ -133,7 +133,7 @@ class TestTopicShift:
     def test_same_topic_no_shift(self, manager):
         manager.add_turn("s1", "반입 방법은?", "...", "IMPORT_EXPORT", [])
         assert (
-            manager.detect_topic_shift("s1", "반입 시 필요한 물품검사는?") is False
+            manager.detect_topic_shift("s1", "반입 신고는 언제 하나요?") is False
         )
 
     def test_different_topic_shift(self, manager):

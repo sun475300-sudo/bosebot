@@ -39,6 +39,9 @@ CATEGORY_NAMES = {
     "DOCUMENTS": "서류/신고",
     "PENALTIES": "벌칙/제재",
     "CONTACT": "문의/연락처",
+    "PATENT": "특허/운영",
+    "INSPECTION": "물품 검사",
+    "PATENT_INFRINGEMENT": "지식재산권/침해품",
 }
 
 

@@ -10,6 +10,8 @@ import os
 import re
 import unittest
 
+import yaml
+
 # Base paths
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA_DIR = os.path.join(BASE_DIR, "data")
@@ -110,10 +112,11 @@ class TestFAQDataQuality(unittest.TestCase):
             )
 
     def test_all_categories_valid(self):
-        """Every FAQ item category must be one of the 10 valid categories."""
+        """Every FAQ item category must be defined in the config."""
+        codes = {cat["code"] for cat in _load_chatbot_config()["categories"]}
         for item in self.items:
             self.assertIn(
-                item["category"], VALID_CATEGORIES,
+                item["category"], codes,
                 f"FAQ {item['id']} has invalid category: {item['category']}",
             )
 
@@ -392,7 +395,8 @@ class TestConfigFiles(unittest.TestCase):
         config = _load_chatbot_config()
         config_codes = {cat["code"] for cat in config["categories"]}
         faq = _load_faq()
-        faq_cats = {item["category"] for item in faq["items"]}
+        # PATENT has no FAQ of its own: LICENSE is its alias (src/classifier.py).
+        faq_cats = {item["category"] for item in faq["items"]} | {"PATENT"}
         self.assertEqual(
             faq_cats, config_codes,
             f"Mismatch: FAQ categories {faq_cats - config_codes} not in config, "
@@ -526,7 +530,7 @@ class TestDeploymentFiles(unittest.TestCase):
         self.assertTrue(os.path.isfile(path), "docker-compose.yml not found")
         with open(path, "r", encoding="utf-8") as f:
             content = f.read()
-        self.assertIn("services:", content, "docker-compose.yml missing 'services:' key")
+        self.assertIn("services", yaml.safe_load(content), "docker-compose.yml missing 'services:' key")
 
     def test_nginx_conf_exists(self):
         """nginx.conf must exist in deploy directory."""

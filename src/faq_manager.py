@@ -12,14 +12,12 @@ import tempfile
 import threading
 from datetime import datetime, timezone
 
+from src.utils import load_json
+
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-VALID_CATEGORIES = [
-    "GENERAL", "LICENSE", "IMPORT_EXPORT", "EXHIBITION",
-    "SALES", "SAMPLE", "FOOD_TASTING", "DOCUMENTS",
-    "PENALTIES", "CONTACT",
-]
+VALID_CATEGORIES = [c["code"] for c in load_json("config/chatbot_config.json")["categories"]]
 
 REQUIRED_FIELDS = ["category", "question", "answer"]
 

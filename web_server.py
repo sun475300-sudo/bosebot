@@ -7,6 +7,7 @@ Flask 기반 REST API + 웹 UI를 제공한다.
     python web_server.py --port 8080  # 포트 지정
 """
 
+import argparse
 import hashlib
 import logging
 import os
@@ -4138,3 +4139,17 @@ def api_admin_benchmark_history():
     limit = min(limit, 100)
     history = accuracy_benchmark.get_history(limit=limit)
     return jsonify({"history": history, "count": len(history)})
+
+
+def main():
+    parser = argparse.ArgumentParser(description="보세전시장 챗봇 웹 서버")
+    parser.add_argument("--port", type=int, default=5000)
+    parser.add_argument("--host", type=str, default="0.0.0.0")
+    args = parser.parse_args()
+
+    logger.info(f"Starting web server on {args.host}:{args.port}")
+    app.run(host=args.host, port=args.port, debug=False)
+
+
+if __name__ == "__main__":
+    main()

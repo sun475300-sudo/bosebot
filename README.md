@@ -476,7 +476,7 @@ bonded-exhibition-chatbot-data/
 | `Port 8001 already in use` | `uvicorn app.main:app --port 8002` 또는 `taskkill /F /IM python.exe` |
 | `ModuleNotFoundError: fastapi` | venv 활성화 확인: `.\.venv\Scripts\Activate.ps1` |
 | `ModuleNotFoundError: src.*` | 프로젝트 루트에서 실행 필요: `cd bonded-exhibition-chatbot-data` |
-| VectorSignal 경고 로그 | `sentence-transformers` 미설치 시 정상 동작 — 나머지 4개 신호로 매칭 |
+| VectorSignal 경고 로그 | `sentence-transformers` 미설치 시 정상 동작 — 나머지 4개 신호로 매칭. 벡터 검색을 쓰려면 `pip install -r requirements-embeddings.txt` |
 | `JWT_SECRET` 기본값 경고 | `.env`에 `JWT_SECRET=<랜덤 64자>` 추가 |
 | Flask 서버와 포트 충돌 | FastAPI 8001 · Flask 8080으로 분리 운영 |
 | `ANTHROPIC_API_KEY` 미설정 | LLM 폴백 비활성 — FAQ 매칭은 정상 동작 |
