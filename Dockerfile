@@ -50,6 +50,7 @@ RUN mkdir -p logs data backups .hf-cache \
 ENV CHATBOT_PORT=8080 \
     CHATBOT_HOST=0.0.0.0 \
     CHATBOT_DEBUG=false \
+    FLASK_ENV=production \
     CHATBOT_LOG_LEVEL=INFO \
     CHATBOT_DB_PATH=logs/chat_logs.db \
     HF_HOME=/app/.hf-cache \
