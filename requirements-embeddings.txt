@@ -1,0 +1,2 @@
+# 벡터 검색(선택). requirements.txt에 더해 설치한다.
+sentence-transformers>=3.0.0

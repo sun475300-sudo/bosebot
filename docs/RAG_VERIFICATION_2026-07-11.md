@@ -39,6 +39,8 @@ pytest tests/test_chatbot.py:
 
 ## Follow-up items
 
+All four were done on 2026-12-25.
+
 1. **BOM in `append_rag.py`** — strip it. `head -c 3` shows the UTF-8
    BOM `EF BB BF`. Some `ast.parse()` tooling and older linters
    reject it. Fix: `sed -i '1s/^\xef\xbb\xbf//' append_rag.py`.
