@@ -1,13 +1,13 @@
 # =============================================================
-# bonded-exhibition-chatbot-data — 로컬 실행 + 브라우저 오픈
-# 사용법: .\start_chatbot.ps1
+# bosebot — 로컬 실행 + 브라우저 오픈
+# 사용법: .\scripts\windows\start_chatbot.ps1
 # 정지:   Stop-Process -Id <PID>  (스크립트 끝에 출력됨)
 # =============================================================
 
 $ErrorActionPreference = "Continue"
 $env:PYTHONUTF8 = "1"
 
-$repo = "E:\GitHub\bonded-exhibition-chatbot-data"
+$repo = (Resolve-Path "$PSScriptRoot\..\..").Path
 $port = 5099
 $logFile = "$repo\logs\chatbot_local.log"
 $logErr  = "$repo\logs\chatbot_local.err"

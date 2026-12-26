@@ -4,8 +4,8 @@
 
 ### 로컬 실행
 ```bash
-git clone https://github.com/sun475300-sudo/bonded-exhibition-chatbot-data.git
-cd bonded-exhibition-chatbot-data
+git clone https://github.com/sun475300-sudo/bosebot.git
+cd bosebot
 pip install -r requirements.txt
 python web_server.py --port 8080
 ```
@@ -40,7 +40,7 @@ bash deploy/restore.sh backup.tar.gz  # 복원
 ### 로그 확인
 - 관리자 대시보드: `http://서버주소:8080/admin`
 - API: `GET /api/admin/logs?limit=100`
-- DB 직접: `sqlite3 logs/chat_logs.db "SELECT * FROM queries ORDER BY timestamp DESC LIMIT 10;"`
+- DB 직접: `sqlite3 logs/chat_logs.db "SELECT * FROM chat_logs ORDER BY timestamp DESC LIMIT 10;"`
 
 ## 3. 장애 대응
 

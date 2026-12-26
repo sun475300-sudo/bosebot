@@ -6,7 +6,7 @@ REM   Target: admRulSeq=2100000276240 (Customs notice)
 REM ============================================================
 chcp 65001 > nul
 setlocal ENABLEDELAYEDEXPANSION
-cd /d "%~dp0"
+cd /d "%~dp0..\.."
 
 echo.
 echo ============================================================

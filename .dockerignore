@@ -8,10 +8,10 @@ __pycache__
 .gitignore
 *.md
 !README.md
-!QUICKSTART.md
 tests/
 logs/
 reports/
+archive/
 backups/
 docs/
 .pytest_cache
@@ -23,5 +23,3 @@ node_modules
 *.db
 *.sqlite3
 .claude/
-cleanup_log.txt
-bat_marker.txt

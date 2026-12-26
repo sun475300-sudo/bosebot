@@ -3,7 +3,7 @@ REM ================================================================
 REM  Register a Windows Task Scheduler job that runs the law/admrul
 REM  refresh every 6 hours, even if Cowork / chatbot is not running.
 REM
-REM  Run from this directory (the repo root). Requires permission to
+REM  Double-click to run. Requires permission to
 REM  call schtasks.exe (a normal user account is sufficient for HOURLY
 REM  per-user tasks). If you see Access denied, right-click and
 REM  Run as administrator.
@@ -11,7 +11,7 @@ REM ================================================================
 
 setlocal
 set TASK_NAME=BondedChatbotLawRefresh
-set REPO_DIR=%~dp0
+for %%I in ("%~dp0..\..") do set "REPO_DIR=%%~fI"
 if "%REPO_DIR:~-1%"=="\" set REPO_DIR=%REPO_DIR:~0,-1%
 set SCRIPT=%REPO_DIR%\scripts\scheduled_refresh.py
 

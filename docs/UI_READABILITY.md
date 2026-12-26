@@ -114,7 +114,7 @@
 본문 텍스트 모두 AA 이상, 차트/장식 UI만 AA-large. 기존 FAIL 두 건 모두 해결.
 
 ## 스크린샷
-`screenshots-final/`에 캡처:
+`docs/screenshots/`에 캡처:
 
 | 파일 | 내용 |
 |---|---|

@@ -1,7 +1,7 @@
 @echo off
 chcp 65001 >nul
 setlocal
-cd /d "E:\GitHub\bonded-exhibition-chatbot-data"
+cd /d "%~dp0..\.."
 
 echo === bonded chatbot — local launcher ===
 echo.

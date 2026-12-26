@@ -11,7 +11,7 @@ REM  Optional environment variable:
 REM    LAW_API_OC : Open API authentication key (your law.go.kr email id)
 REM ========================================================================
 chcp 65001 > nul
-cd /d E:\GitHub\bonded-exhibition-chatbot-data
+cd /d "%~dp0..\.."
 echo.
 echo === Refreshing law and admRul data ===
 echo.

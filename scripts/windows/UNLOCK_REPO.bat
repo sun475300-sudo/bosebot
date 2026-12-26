@@ -6,7 +6,7 @@ REM Safe to run multiple times. Double-click to use.
 REM ============================================================
 
 setlocal
-cd /d "%~dp0"
+cd /d "%~dp0..\.."
 
 echo.
 echo === Removing all .lock files under .git ===

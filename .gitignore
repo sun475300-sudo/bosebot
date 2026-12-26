@@ -27,7 +27,7 @@ data/faq_update_*.json
 backups/
 
 # Reports
-reports/*.json
+/reports/
 
 # IDE
 .idea/
@@ -73,21 +73,24 @@ data/*.fuse_*
 *.db.test
 data/*.db.test
 data/*.db-journal
-outputs/pr-artifacts/*.bundle
-outputs/pr-artifacts/*.tar
-outputs/pr-artifacts/*.tar.gz
-logs/policy/*.jsonl
+archive/outputs/pr-artifacts/*.bundle
+archive/outputs/pr-artifacts/*.tar
+archive/outputs/pr-artifacts/*.tar.gz
 
 # 실행 중 생기는 DB와 로그 (앱이 시작할 때 새로 만든다)
-logs/*.db
-logs/*.db-*
+logs/
+tmp/
 data/*.db-*
 .fuse_hidden*
-cleanup_log.txt
-bat_marker.txt
 
 # 키와 인증서
 .env.*
 !.env.example
 *-key.json
 *.pem
+*.token
+# *secret*은 이름에 secret이 든 소스 코드까지 가려서 값 파일만 지정한다
+*secret*.json
+*secret*.txt
+*secret*.y*ml
+*secret*.env
