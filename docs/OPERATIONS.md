@@ -29,7 +29,7 @@ gunicorn -c deploy/gunicorn_config.py web_server:app
 1. `data/faq.json`에 항목 추가
 2. `src/classifier.py`의 `CATEGORY_KEYWORDS`에 키워드 추가 (필요 시)
 3. 검증: `python -m pytest tests/ -v`
-4. 시뮬레이터 테스트: `python simulator.py -q "새 질문"`
+4. 시뮬레이터 테스트: `python scripts/simulator.py -q "새 질문"`
 
 ### 백업/복원
 ```bash

@@ -25,7 +25,7 @@ web_server.py (Flask)
 git clone 후
 pip install -r requirements.txt
 python -m pytest tests/ -v     # 테스트
-python simulator.py --test     # 시뮬레이터
+python scripts/simulator.py --test     # 시뮬레이터
 python web_server.py --port 8080 --debug  # 디버그 서버
 ```
 

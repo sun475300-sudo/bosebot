@@ -4,16 +4,16 @@
 터미널에서 대화형으로 챗봇을 테스트할 수 있는 인터페이스입니다.
 
 사용법:
-    python simulator.py              # 대화형 모드
-    python simulator.py --test       # 미리 정의된 시나리오 자동 테스트
-    python simulator.py --query "질문"  # 단일 질문 테스트
+    python scripts/simulator.py              # 대화형 모드
+    python scripts/simulator.py --test       # 미리 정의된 시나리오 자동 테스트
+    python scripts/simulator.py --query "질문"  # 단일 질문 테스트
 """
 
 import argparse
 import sys
 import os
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from src.chatbot import BondedExhibitionChatbot
 
