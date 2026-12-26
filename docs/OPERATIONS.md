@@ -4,8 +4,8 @@
 
 ### 로컬 실행
 ```bash
-git clone https://github.com/sun475300-sudo/bosebot.git
-cd bosebot
+git clone https://github.com/sun475300-sudo/bonded-exhibition-chatbot.git
+cd bonded-exhibition-chatbot
 pip install -r requirements.txt
 python web_server.py --port 8080
 ```

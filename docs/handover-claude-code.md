@@ -4,7 +4,7 @@
 
 ## 현재 상태
 
-- `main`에서 작업한다. 5월에 반쪽으로 남은 병합과 실행 오류를 고친 [PR 7](https://github.com/sun475300-sudo/bosebot/pull/7)을 2026-12-25에 병합했다.
+- `main`에서 작업한다. 5월에 반쪽으로 남은 병합과 실행 오류를 고친 [PR 7](https://github.com/sun475300-sudo/bonded-exhibition-chatbot/pull/7)을 2026-12-25에 병합했다.
 - 24일 목록에 있던 FAQ 근거, nginx, `pip install .`, 벡터 검색을 모두 끝냈다. `.env`의 `JWT_SECRET`이 적용되지 않던 문제도 고쳤다.
 - 전체 시험은 2757개 통과, 20개 건너뜀이다. 건너뛴 시험은 벡터 검색을 설치하면 실행되고, 설치한 상태의 시험도 통과했다.
 

@@ -22,7 +22,7 @@
 
 1. 웹 브라우저에서 이 주소를 엽니다:
    ```
-   https://github.com/sun475300-sudo/bosebot
+   https://github.com/sun475300-sudo/bonded-exhibition-chatbot
    ```
 2. 초록색 **"Code"** 버튼을 클릭합니다
 3. **"Download ZIP"** 을 클릭합니다
@@ -32,7 +32,7 @@
 ### 방법 B: 터미널 사용 (Git이 설치된 경우)
 
 ```bash
-git clone https://github.com/sun475300-sudo/bosebot.git chatbot
+git clone https://github.com/sun475300-sudo/bonded-exhibition-chatbot.git chatbot
 ```
 
 ---
@@ -292,7 +292,7 @@ sudo systemctl start chatbot
 
 | 항목 | 내용 |
 |------|------|
-| GitHub | https://github.com/sun475300-sudo/bosebot |
+| GitHub | https://github.com/sun475300-sudo/bonded-exhibition-chatbot |
 | 이슈 등록 | GitHub Issues 탭에서 문의 |
 | 테스트 | `python -m pytest tests/ -v` 로 2,081개 테스트 실행 |
 

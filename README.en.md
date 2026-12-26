@@ -1,4 +1,4 @@
-# Bonded Exhibition Hall Chatbot (bosebot)
+# Bonded Exhibition Hall Chatbot (bonded-exhibition-chatbot)
 
 [한국어](README.md) | **English**
 
@@ -49,8 +49,8 @@ Click the green **Code** button at the top of this page, choose **Download ZIP**
 If you use Git, you can run this instead:
 
 ```bash
-git clone https://github.com/sun475300-sudo/bosebot.git
-cd bosebot
+git clone https://github.com/sun475300-sudo/bonded-exhibition-chatbot.git
+cd bonded-exhibition-chatbot
 ```
 
 ### 3. Start it
@@ -93,7 +93,7 @@ Answers come from prepared content, so you need no paid AI service and no accoun
 ## What is in each folder?
 
 ```text
-bosebot/
+bonded-exhibition-chatbot/
 ├── start.bat, start.sh   start the chatbot
 ├── web_server.py         web page server
 ├── web/                  the pages you see in the browser
