@@ -94,3 +94,6 @@ data/*.db-*
 *secret*.txt
 *secret*.y*ml
 *secret*.env
+
+# 개인 AI 도구 환경
+.codex/
