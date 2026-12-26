@@ -15,8 +15,8 @@
 
 ```bash
 # 1. 레포 클론
-git clone https://github.com/sun475300-sudo/bosebot.git
-cd bosebot
+git clone https://github.com/sun475300-sudo/bonded-exhibition-chatbot.git
+cd bonded-exhibition-chatbot
 
 # 2. 환경 변수 설정
 cp .env.example .env

@@ -1,4 +1,4 @@
-# bosebot 작업 지침
+# bonded-exhibition-chatbot 작업 지침
 
 Claude와 Claude Code가 이 저장소를 고칠 때 지키는 규칙입니다.
 
@@ -6,14 +6,14 @@ Claude와 Claude Code가 이 저장소를 고칠 때 지키는 규칙입니다.
 
 - **목적**: 보세전시장 민원 질문에 답하는 챗봇
 - **기술**: Python 3.11 이상. 웹 화면은 Flask(`web_server.py`), 새 API는 FastAPI(`app/`)
-- **원본 포크**: `ej087711-sudo/bosebot`. PR은 `sun475300-sudo/bosebot` 안에서만 연다.
+- **원본 포크**: `ej087711-sudo/bosebot`. PR은 `sun475300-sudo/bonded-exhibition-chatbot` 안에서만 연다.
 - **관련 저장소**: `bonded-exhibition-chatbot-data`는 이전 버전이다. 새 작업은 이 저장소에서 한다.
 - 이어서 할 일은 `docs/handover-claude-code.md`를 먼저 읽는다.
 
 ## 2. 폴더 구조
 
 ```text
-bosebot/
+bonded-exhibition-chatbot/
 ├── web_server.py   # 웹 화면과 관리자 화면 서버 (Flask)
 ├── app/            # 새 API 서버 (FastAPI)
 ├── src/            # 답변 엔진. 두 서버가 함께 쓴다

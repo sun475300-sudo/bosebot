@@ -1,4 +1,4 @@
-# 보세전시장 챗봇 (bosebot)
+# 보세전시장 챗봇 (bonded-exhibition-chatbot)
 
 **한국어** | [English](README.en.md)
 
@@ -47,8 +47,8 @@ Windows에서는 설치 첫 화면의 **Add python.exe to PATH**를 꼭 체크�
 Git을 쓴다면 아래 명령으로 받아도 됩니다.
 
 ```bash
-git clone https://github.com/sun475300-sudo/bosebot.git
-cd bosebot
+git clone https://github.com/sun475300-sudo/bonded-exhibition-chatbot.git
+cd bonded-exhibition-chatbot
 ```
 
 ### 3. 실행
@@ -91,7 +91,7 @@ flowchart LR
 ## 폴더 안내
 
 ```text
-bosebot/
+bonded-exhibition-chatbot/
 ├── start.bat, start.sh   실행 파일
 ├── web_server.py         웹 화면 서버
 ├── web/                  브라우저에 보이는 화면
