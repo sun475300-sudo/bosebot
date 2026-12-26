@@ -255,6 +255,9 @@ class TestChatbotIntegration:
         if not chatbot.vector_search_enabled:
             pytest.skip("Vector search not enabled")
 
+        # 첫 검색은 모델 로드를 포함하므로 측정에서 뺀다
+        chatbot.vector_search.find_best_match("준비", top_k=1)
+
         # 성능 측정
         start = time.time()
         for _ in range(10):

@@ -6,7 +6,7 @@
 import os
 import sqlite3
 import threading
-from datetime import datetime
+from datetime import datetime, timedelta
 
 
 class ChatLogger:
@@ -120,6 +120,39 @@ class ChatLogger:
             (limit,),
         ).fetchall()
         return [dict(row) for row in rows]
+
+    def rotate(self, retention_days=90, vacuum=True):
+        """보존 기간이 지난 로그를 지우고 파일 크기를 줄인다.
+
+        Args:
+            retention_days: 보존 기간(일). 1 이상.
+            vacuum: 삭제 후 VACUUM 실행 여부.
+
+        Returns:
+            dict: deleted, before_size_bytes, after_size_bytes, cutoff
+        """
+        if retention_days < 1:
+            raise ValueError("retention_days는 1 이상이어야 합니다.")
+
+        conn = self._get_conn()
+        cutoff = (
+            datetime.now() - timedelta(days=retention_days)
+        ).strftime("%Y-%m-%d %H:%M:%S")
+        before_size = os.path.getsize(self.db_path)
+
+        deleted = conn.execute(
+            "DELETE FROM chat_logs WHERE timestamp < ?", (cutoff,)
+        ).rowcount
+        conn.commit()
+        if vacuum:
+            conn.execute("VACUUM")
+
+        return {
+            "deleted": deleted,
+            "before_size_bytes": before_size,
+            "after_size_bytes": os.path.getsize(self.db_path),
+            "cutoff": cutoff,
+        }
 
     def close(self):
         """DB 연결을 닫는다."""

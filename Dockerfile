@@ -24,7 +24,7 @@ FROM python:3.11-slim-bookworm AS production
 
 LABEL org.opencontainers.image.title="bonded-exhibition-chatbot"
 LABEL org.opencontainers.image.description="FAQ & Policy chatbot for Korean bonded exhibition halls"
-LABEL org.opencontainers.image.source="https://github.com/sun475300-sudo/bonded-exhibition-chatbot-data"
+LABEL org.opencontainers.image.source="https://github.com/sun475300-sudo/bosebot"
 LABEL org.opencontainers.image.licenses="MIT"
 
 WORKDIR /app

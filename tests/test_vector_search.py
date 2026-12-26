@@ -46,7 +46,11 @@ class TestVectorSearchEngine:
         engine = VectorSearchEngine(sample_faq_items)
 
         assert engine.faq_items == sample_faq_items
-        assert engine.embeddings is not None
+        assert engine.embeddings is None
+        assert engine.is_model_loaded() is False
+
+        engine.find_best_match("보세전시장", top_k=1)
+        assert engine.is_model_loaded() is True
         assert len(engine.embeddings) == len(sample_faq_items)
 
     def test_find_best_match(self, sample_faq_items):

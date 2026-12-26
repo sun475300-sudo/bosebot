@@ -4,8 +4,8 @@
 
 ### 로컬 실행
 ```bash
-git clone https://github.com/sun475300-sudo/bonded-exhibition-chatbot-data.git
-cd bonded-exhibition-chatbot-data
+git clone https://github.com/sun475300-sudo/bosebot.git
+cd bosebot
 pip install -r requirements.txt
 python web_server.py --port 8080
 ```
@@ -29,7 +29,7 @@ gunicorn -c deploy/gunicorn_config.py web_server:app
 1. `data/faq.json`에 항목 추가
 2. `src/classifier.py`의 `CATEGORY_KEYWORDS`에 키워드 추가 (필요 시)
 3. 검증: `python -m pytest tests/ -v`
-4. 시뮬레이터 테스트: `python simulator.py -q "새 질문"`
+4. 시뮬레이터 테스트: `python scripts/simulator.py -q "새 질문"`
 
 ### 백업/복원
 ```bash
@@ -40,7 +40,7 @@ bash deploy/restore.sh backup.tar.gz  # 복원
 ### 로그 확인
 - 관리자 대시보드: `http://서버주소:8080/admin`
 - API: `GET /api/admin/logs?limit=100`
-- DB 직접: `sqlite3 logs/chat_logs.db "SELECT * FROM queries ORDER BY timestamp DESC LIMIT 10;"`
+- DB 직접: `sqlite3 logs/chat_logs.db "SELECT * FROM chat_logs ORDER BY timestamp DESC LIMIT 10;"`
 
 ## 3. 장애 대응
 

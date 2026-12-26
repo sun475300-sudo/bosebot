@@ -6,6 +6,7 @@ FAQ 항목의 임베딩을 사전 계산하고, 사용자 질문의 코사인 �
 from __future__ import annotations
 
 import hashlib
+import threading
 from functools import lru_cache
 
 try:
@@ -14,6 +15,7 @@ try:
     HAS_EMBEDDINGS = True
 except ImportError:
     np = None  # type: ignore
+    SentenceTransformer = None  # type: ignore
     HAS_EMBEDDINGS = False
 
 
@@ -24,12 +26,14 @@ class VectorSearchEngine:
     한국어/다국어 FAQ 항목에 대한 임베딩 기반 유사도 매칭.
     """
 
+    MODEL_NAME = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
+
     # 임베딩 임계값
     CONFIDENT_THRESHOLD = 0.65  # 높은 신뢰도 매칭
     SUGGESTION_THRESHOLD = 0.45  # "혹시 이것을 찾으셨나요?" 제안
 
     def __init__(self, faq_items: list[dict]):
-        """벡터 검색 엔진을 초기화한다.
+        """벡터 검색 엔진을 초기화한다. 모델 로드와 임베딩 계산은 첫 검색 때 한다.
 
         Args:
             faq_items: FAQ 항목 리스트. 각 항목에 question, keywords, answer, category 필드 필요.
@@ -44,12 +48,29 @@ class VectorSearchEngine:
             )
 
         self.faq_items = faq_items
-        self.model = SentenceTransformer("sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2")
-        self.embeddings = None
+        self._model = None  # 첫 검색 때 로드
+        self._load_lock = threading.Lock()
+        self.embeddings = None if faq_items else np.array([])
         self.embedding_cache = {}  # 동일 질문 재인코딩 방지
 
-        # FAQ 임베딩 사전 계산
-        self._precompute_embeddings()
+    @property
+    def model(self):
+        """임베딩 모델. 처음 쓸 때 한 번만 로드한다."""
+        if self._model is None:
+            self._model = SentenceTransformer(self.MODEL_NAME)
+        return self._model
+
+    def is_model_loaded(self) -> bool:
+        """모델이 이미 로드됐는지 확인한다."""
+        return self._model is not None
+
+    def _ensure_embeddings(self) -> None:
+        """첫 검색 때 FAQ 임베딩을 한 번만 계산한다."""
+        if self.embeddings is not None:
+            return
+        with self._load_lock:
+            if self.embeddings is None:
+                self._precompute_embeddings()
 
     def _precompute_embeddings(self) -> None:
         """모든 FAQ 항목의 임베딩을 사전 계산한다."""
@@ -157,7 +178,8 @@ class VectorSearchEngine:
         if not query or not query.strip():
             return []
 
-        if self.embeddings is None or len(self.embeddings) == 0:
+        self._ensure_embeddings()
+        if len(self.embeddings) == 0:
             return []
 
         # 쿼리 임베딩
@@ -196,7 +218,8 @@ class VectorSearchEngine:
         if not query or not query.strip():
             return []
 
-        if self.embeddings is None or len(self.embeddings) == 0:
+        self._ensure_embeddings()
+        if len(self.embeddings) == 0:
             return []
 
         # 쿼리 임베딩
@@ -252,5 +275,5 @@ class VectorSearchEngine:
         return {
             "cached_queries": len(self.embedding_cache),
             "max_cache_size": 1000,
-            "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
+            "model": self.MODEL_NAME
         }

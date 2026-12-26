@@ -1,600 +1,132 @@
-# 보세전시장 민원응대 챗봇
+# 보세전시장 챗봇 (bosebot)
 
-법제처 국가법령정보센터의 현행 법령과 관세청 공식 자료를 기반으로 한 보세전시장 민원응대 챗봇 시스템입니다.  
-**FastAPI + 앙상블 FAQ 매칭** 아키텍처로 전면 재작성되어 정확도와 응답 속도가 크게 향상되었습니다.
+**한국어** | [English](README.en.md)
 
----
+해외 물건을 전시하는 **보세전시장**에 대해 물어보면, 관련 법령을 근거로 답해 주는 챗봇입니다.
+내 컴퓨터에서 실행하고 인터넷 브라우저로 사용합니다.
 
-## 실행방법
+![챗봇 화면](docs/images/chat.png)
 
-> 처음 사용하는 분도 이 순서대로 따라 하면 챗봇을 바로 실행할 수 있습니다.
+| 번호 | 설명 |
+|---|---|
+| 1 | 자주 묻는 질문입니다. 누르면 바로 답이 나옵니다. |
+| 2 | 궁금한 내용을 직접 적는 곳입니다. |
+| 3 | 답변입니다. **상세 보기**를 누르면 설명과 법적 근거가 나옵니다. |
+| 4 | 언어를 고릅니다. 안내 문구만 바뀌고 법령 내용은 한국어로 나옵니다. |
 
-### 1단계 — Python 설치 확인
+## 보세전시장이 무엇인가요?
 
-터미널(명령 프롬프트)을 열고 아래 명령어를 입력합니다.
+![보세전시장 흐름](docs/images/bonded-hall-ko.svg)
 
-```sh
-python --version
-```
+박람회에 해외 물건을 가져왔다고 생각해 보세요. 아직 팔지 말지 모르는데 세금부터 내기는 부담스럽습니다.
+보세전시장은 그런 물건을 **수입 세금을 내기 전 상태로 전시할 수 있게 세관이 허가한 곳**입니다.
+전시가 끝나면 해외로 다시 보내거나, 수입 절차를 마치고 국내에서 팔 수 있습니다.
 
-- **숫자가 나오면** (예: `Python 3.11.2`) → 바로 2단계로 이동하세요.
-- **오류가 나오면** → [python.org](https://www.python.org/downloads/) 에서 Python 3.11 이상을 설치하세요.  
-  설치 화면에서 **"Add Python to PATH"** 체크박스를 반드시 체크하세요.
+이 챗봇은 "현장에서 바로 팔아도 되나요?", "어떤 서류가 필요한가요?" 같은 질문에 답합니다.
 
----
+## 주요 기능
 
-### 2단계 — 소스코드 받기
+- 보세전시장에 관한 질문 55개를 12개 분류로 나누어, 결론과 설명, 법적 근거를 함께 보여 줍니다.
+- 오타가 있거나 표현이 달라도 비슷한 질문을 찾아 답합니다.
+- 답을 찾지 못하면 문의할 기관을 안내합니다.
+- 대화를 텍스트, JSON, CSV, HTML 파일로 저장하고, 답변마다 의견을 남길 수 있습니다.
+- 관리자 화면에서 질문과 답, 이용 통계를 관리합니다.
 
-```sh
-git clone https://github.com/sun475300-sudo/bonded-exhibition-chatbot-data.git
-cd bonded-exhibition-chatbot-data
-```
+## 시작하기
 
-> Git이 없으면: 위 GitHub 주소에서 **Code > Download ZIP** 으로 다운로드 후 압축 해제하고, 해당 폴더로 이동하세요.
+준비물은 인터넷 연결과 Python 3.11 이상입니다. 처음 한 번은 필요한 프로그램을 내려받느라 몇 분 걸릴 수 있습니다.
 
----
+### 1. Python 설치
 
-### 3단계 — 가상환경 만들기 (최초 1회만)
+[python.org](https://www.python.org/downloads/)에서 내려받아 설치합니다.
+Windows에서는 설치 첫 화면의 **Add python.exe to PATH**를 꼭 체크해 주세요.
 
-```sh
-python -m venv .venv
-```
+### 2. 챗봇 내려받기
 
-> 이 명령어는 프로젝트 전용 Python 환경을 만드는 것입니다. 한 번만 하면 됩니다.
-
----
-
-### 4단계 — 가상환경 켜기
-
-**Windows (PowerShell):**
-
-```powershell
-.\.venv\Scripts\Activate.ps1
-```
-
-**Windows (명령 프롬프트):**
-
-```bat
-.\.venv\Scripts\activate.bat
-```
-
-**Mac / Linux:**
-
-```sh
-source .venv/bin/activate
-```
-
-> 명령어 앞에 `(.venv)` 표시가 나타나면 성공입니다.
-
----
-
-### 5단계 — 필요한 패키지 설치 (최초 1회만)
-
-```sh
-pip install -r requirements.txt
-```
-
-> 인터넷에서 필요한 프로그램들을 자동으로 설치합니다. 5~10분 정도 걸릴 수 있습니다.
-
----
-
-### 6단계 — 챗봇 서버 실행
-
-```sh
-uvicorn app.main:app --reload --port 8001
-```
-
-> 아래와 같은 메시지가 나오면 성공입니다.
->
-> ```
-> INFO:     Uvicorn running on http://127.0.0.1:8001
-> ```
-
----
-
-### 7단계 — 챗봇 사용
-
-서버가 실행된 상태에서, **새 터미널 창**을 열고 아래 명령어로 질문해 보세요.
-
-**Windows (PowerShell):**
-```powershell
-Invoke-RestMethod -Uri "http://localhost:8001/api/v1/chat" `
-  -Method POST `
-  -ContentType "application/json; charset=utf-8" `
-  -Body '{"query": "보세전시장이 뭔가요?"}'
-```
-
-**Mac / Linux / Windows Git Bash:**
-```bash
-curl -s -X POST http://localhost:8001/api/v1/chat \
-  -H "Content-Type: application/json" \
-  -d '{"query": "보세전시장이 뭔가요?"}' | python -m json.tool
-```
-
-또는 브라우저에서 **http://localhost:8001/docs** 를 열면 화면으로 직접 질문할 수 있습니다.
-
----
-
-## 자주 하는 실수
-
-| 문제 | 해결 방법 |
-|------|-----------|
-| `python` 명령어를 모른다고 나온다 | Python 설치 시 "Add to PATH" 체크 후 재설치 |
-| `Activate.ps1` 실행이 막힌다 | PowerShell에 `Set-ExecutionPolicy RemoteSigned -Scope CurrentUser` 입력 후 다시 시도 |
-| `pip install` 중간에 멈춘다 | 인터넷 연결 확인 후 다시 실행 |
-| 서버가 이미 실행 중이라고 나온다 | `--port 8002` 로 포트 번호를 바꿔서 실행 |
-| 브라우저에서 아무것도 안 나온다 | 서버가 켜진 터미널을 닫지 않았는지 확인 |
-
----
-
-## 주요 수치
-
-| 항목 | 수치 |
-|------|------|
-| FAQ | 55개 (12개 카테고리) |
-| 앙상블 신호 | 5개 (키워드·TF-IDF·BM25·변형·벡터) |
-| **매칭 정확도** | **Top-1 100%, Top-3 100%** (golden testset 100문항) |
-| API 엔드포인트 | `/api/v1/` (FastAPI + Pydantic v2) |
-| 레거시 서버 | Flask (`web_server.py`) — 병행 지원 |
-
----
-
-## 매칭 정확도
-
-### 최종 테스트 결과 (2026-05-10)
-
-| 카테고리 | Top-1 | 결과 |
-|----------|-------|------|
-| CONTACT | 10/10 (100%) | OOOOOOOOOO |
-| DISPLAY_USE | 10/10 (100%) | OOOOOOOOOO |
-| DOCUMENTS | 10/10 (100%) | OOOOOOOOOO |
-| FOOD_TASTING | 10/10 (100%) | OOOOOOOOOO |
-| GENERAL | 10/10 (100%) | OOOOOOOOOO |
-| IMPORT_EXPORT | 10/10 (100%) | OOOOOOOOOO |
-| LICENSE | 10/10 (100%) | OOOOOOOOOO |
-| PENALTIES | 10/10 (100%) | OOOOOOOOOO |
-| SALES | 10/10 (100%) | OOOOOOOOOO |
-| SAMPLE | 10/10 (100%) | OOOOOOOOOO |
-| **전체** | **100/100 (100%)** | |
-
-### 정확도 개선 이력
-
-| 버전 | Top-1 | Top-3 | 주요 변경 |
-|------|-------|-------|-----------|
-| 초기 (Flask 순차 fallback) | ~70% | ~84% | 키워드→TF-IDF→BM25 순차 매칭 |
-| Phase 3 (앙상블 도입) | 84% | 91% | 5개 신호 병렬 WeightedSum 융합 |
-| Phase 6 (VectorSignal 추가) | 87% | 93% | sentence-transformers 벡터 신호 |
-| Precision Fix 1 | 88% | 96% | 키워드 97개·변형 58개 추가, variant hard-lock |
-| **최종 (Alias 확장)** | **100%** | **100%** | `_build_variant_aliases` + 12개 쿼리 등록 |
-
----
-
-## 챗봇 실행 방법
-
-### 1. 환경 준비
+이 페이지 위쪽의 초록색 **Code** 버튼을 누르고 **Download ZIP**을 고른 뒤 압축을 풉니다.
+Git을 쓴다면 아래 명령으로 받아도 됩니다.
 
 ```bash
-git clone https://github.com/sun475300-sudo/bonded-exhibition-chatbot-data.git
-cd bonded-exhibition-chatbot-data
-
-# 가상환경 생성 (최초 1회)
-python -m venv .venv
-
-# 활성화
-# Windows PowerShell
-.\.venv\Scripts\Activate.ps1
-# Windows CMD
-.\.venv\Scripts\activate.bat
-# Linux / macOS / WSL
-source .venv/bin/activate
-
-# 의존성 설치
-pip install -r requirements.txt
+git clone https://github.com/sun475300-sudo/bosebot.git
+cd bosebot
 ```
 
-> **Python 3.10 이상** 필요. `python --version`으로 확인.
+### 3. 실행
 
----
+| 컴퓨터 | 방법 |
+|---|---|
+| Windows | 폴더 안의 `start.bat`을 더블클릭합니다. |
+| Mac, Linux | 터미널에서 폴더로 이동한 뒤 `bash start.sh`를 입력합니다. |
 
-### 2. FastAPI 서버 실행 (신규 — 권장)
+검은 창에 `Running on http://127.0.0.1:8080`이 나오면 준비가 끝난 것입니다. 이 창은 닫지 마세요.
 
-```bash
-# 개발 모드 (자동 리로드)
-uvicorn app.main:app --reload --port 8001
+### 4. 사용
 
-# 프로덕션 모드
-uvicorn app.main:app --host 0.0.0.0 --port 8001 --workers 2
-```
+브라우저 주소창에 **http://localhost:8080** 을 입력하면 위 그림과 같은 화면이 열립니다.
+그만 쓸 때는 검은 창에서 `Ctrl`과 `C`를 함께 누릅니다.
 
-| URL | 설명 |
-|-----|------|
-| `http://localhost:8001/docs` | Swagger UI (API 탐색) |
-| `http://localhost:8001/redoc` | ReDoc 문서 |
-| `http://localhost:8001/api/v1/health` | 헬스체크 |
-| `http://localhost:8001/api/v1/chat` | 채팅 API (POST) |
-
-**채팅 API 호출 예시:**
-
-```bash
-curl -s -X POST http://localhost:8001/api/v1/chat \
-  -H "Content-Type: application/json" \
-  -d '{"query": "보세전시장 특허 기간은 얼마나 되나요?", "include_metadata": true}' \
-  | python -m json.tool
-```
-
----
-
-### 3. 레거시 Flask 서버 실행 (기존)
-
-```bash
-python web_server.py --port 8080
-```
-
-| URL | 설명 |
-|-----|------|
-| `http://localhost:8080` | 웹 UI (챗봇) |
-| `http://localhost:8080/admin` | 관리자 대시보드 |
-| `http://localhost:8080/swagger` | Swagger UI |
-| `http://localhost:8080/api/health` | 헬스체크 |
-
----
-
-### 4. Docker 실행
-
-```bash
-# 개발 (단독)
-docker compose -f docker-compose.dev.yml up --build
-
-# 프로덕션 (nginx + redis 포함)
-docker compose up -d
-docker compose logs -f
-docker compose down
-```
-
----
-
-### 5. Windows 더블클릭 실행
-
-```bat
-start_chatbot_simple.bat
-```
-
-PowerShell에서 수동 실행:
-
-```powershell
-py -m venv .venv
-.\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-uvicorn app.main:app --reload --port 8001
-```
-
----
-
-### 6. 터미널 시뮬레이터
-
-```bash
-python simulator.py              # 대화형 모드
-python simulator.py --test       # 자동 테스트 모드
-python simulator.py -q "질문"    # 단일 질문
-```
-
----
-
-### 7. 환경 변수 (.env)
-
-```bash
-cp .env.example .env   # 없으면 기본값으로 동작
-```
-
-| 변수 | 기본값 | 설명 |
-|------|--------|------|
-| `PORT` | `8001` | FastAPI 서버 포트 |
-| `HOST` | `0.0.0.0` | 바인드 주소 |
-| `DEBUG` | `false` | 디버그 + 자동 리로드 |
-| `LOG_LEVEL` | `INFO` | 로그 레벨 |
-| `JWT_SECRET` | (임시값) | **프로덕션에서 반드시 설정** |
-| `ANTHROPIC_API_KEY` | (비활성) | LLM 폴백 (선택) |
-| `CHATBOT_PORT` | `8080` | 레거시 Flask 포트 |
-
-`JWT_SECRET` 생성:
-
-```bash
-python -c "import secrets; print(secrets.token_urlsafe(64))"
-```
-
----
-
-## 테스트
-
-```bash
-# 전체 테스트
-python -m pytest tests/ -v
-
-# FastAPI 단위 테스트만
-python -m pytest tests/unit/ -v
-
-# FAQ 정확도 CI 게이트
-python -m pytest tests/e2e/test_faq_matching_accuracy.py -v
-
-# 특정 모듈
-python -m pytest tests/test_chatbot.py -v
-python -m pytest tests/test_e2e.py -v
-python -m pytest tests/test_auth.py -v
-```
-
----
-
-## API 엔드포인트 (FastAPI `/api/v1/`)
-
-| 메서드 | 경로 | 설명 |
-|--------|------|------|
-| POST | `/api/v1/chat` | 질문 처리 (앙상블 매칭) |
-| GET | `/api/v1/health` | 헬스체크 |
-| GET | `/api/v1/faq` | FAQ 목록 |
-| POST | `/api/v1/feedback` | 피드백 저장 |
-| GET | `/api/v1/admin/stats` | 통계 (JWT 필요) |
-| GET | `/api/v1/admin/faq` | FAQ 관리 (JWT 필요) |
-| GET | `/api/v1/admin/matching/explain` | 앙상블 신호 설명 |
-
----
-
-## 핵심 기능
-
-| 기능 | 설명 |
-|------|------|
-| 앙상블 FAQ 매칭 | 5개 신호 병렬 점수 → 가중합 융합 (Top-1 88%) |
-| Hard-lock 매칭 | 정확 별칭·변형 ≥0.92 → 앙상블 우회 즉시 응답 |
-| Confidence 게이팅 | ≥0.55 직접 답변 · 0.35~0.55 명확화 · <0.35 LLM 폴백 |
-| 한국어 NLP | 형태소 토크나이저 + 동의어 사전 + 오타 교정 |
-| 벡터 시맨틱 검색 | sentence-transformers (미설치 시 graceful degrade) |
-| 멀티턴 대화 | 세션 기반 확인 질문, 30분 만료 |
-| 에스컬레이션 | 5개 규칙 기반 전문 담당자 연결 |
-| 구조화 로깅 | structlog + request-id contextvar |
-| 카카오톡 연동 | 오픈빌더 스킬 서버 |
-| JWT 인증 | 관리자 로그인, 역할 기반 접근 제어 |
-| Prometheus 메트릭 | 요청 카운터, 신호별 히스토그램 |
-
----
-
-## 시스템 아키텍처
+## 답은 어떻게 만들어지나요?
 
 ```mermaid
-flowchart TB
-    A["사용자 질문"] --> PRE["전처리\n오타교정 + 동의어 확장"]
-    PRE --> CLS["의도 분류기\n(12카테고리)"]
-    PRE --> ESC{"에스컬레이션?"}
-    CLS --> RET["FAQRetriever\n앙상블 매칭"]
-
-    subgraph SIG["5개 신호 병렬 실행"]
-        S1["키워드 0.15"]
-        S2["TF-IDF 0.20"]
-        S3["BM25 0.25"]
-        S4["변형 0.15"]
-        S5["벡터 0.25"]
-    end
-
-    RET --> SIG
-    SIG --> FUS["WeightedSum 융합"]
-    FUS --> GATE{"Confidence 게이팅"}
-
-    GATE -->|"≥ 0.55"| ANS["직접 답변"]
-    GATE -->|"0.35~0.55"| CLA["명확화 요청"]
-    GATE -->|"< 0.35"| LLM["LLM 폴백 (RAG Top-3)"]
-    ESC -->|Yes| ESC_ANS["담당자 연결"]
-
-    ANS --> OUT["ChatResponse (Pydantic v2)"]
-    CLA --> OUT
-    LLM --> OUT
-    ESC_ANS --> OUT
-
-    style A fill:#1565C0,color:#fff
-    style PRE fill:#00695C,color:#fff
-    style RET fill:#E65100,color:#fff
-    style SIG fill:#4A148C,color:#fff
-    style FUS fill:#6A1B9A,color:#fff
-    style GATE fill:#FF6F00,color:#fff
-    style ANS fill:#1B5E20,color:#fff
-    style OUT fill:#1565C0,color:#fff
+flowchart LR
+    A["질문 입력"] --> B["오타를 고치고<br>비슷한 말을 함께 찾음"]
+    B --> C["준비된 질문 55개 중<br>가장 비슷한 것을 찾음"]
+    C -->|찾음| D["답과<br>법적 근거 표시"]
+    C -->|못 찾음| E["관할 세관 등<br>문의할 곳 안내"]
 ```
 
----
+답은 미리 정리해 둔 내용에서 찾아 보여 줍니다. 그래서 AI 이용 요금이나 회원 가입이 필요 없습니다.
 
-## 앙상블 신호 가중치
+> **주의:** 챗봇의 답은 일반적인 안내입니다. 실제 결정은 물건과 상황에 따라 달라지므로 관할 세관이나 관세청 고객지원센터(국번 없이 125)에 확인해 주세요.
 
-| 신호 | 가중치 | 설명 |
-|------|--------|------|
-| BM25 | 0.25 | 용어 빈도 기반 랭킹 |
-| 벡터 | 0.25 | 의미론적 임베딩 유사도 |
-| TF-IDF | 0.20 | 역문서 빈도 유사도 |
-| 변형 | 0.15 | 변형 질문 직접 매칭 |
-| 키워드 | 0.15 | 키워드 토큰 오버랩 |
+## 잘 안 될 때
 
-가중치는 `config/matching.yaml`에서 조정 가능합니다.
+| 증상 | 해결 방법 |
+|---|---|
+| `python`을 찾을 수 없다고 나온다 | Python을 다시 설치하면서 **Add python.exe to PATH**를 체크합니다. |
+| 설치가 중간에 멈춘다 | 인터넷 연결을 확인하고 다시 실행합니다. |
+| 8080 포트를 이미 쓰고 있다고 나온다 | `start.bat --port 8081`로 실행하고 http://localhost:8081 을 엽니다. |
+| 브라우저에 아무것도 안 나온다 | 검은 창이 열려 있는지 확인합니다. |
 
----
+## 폴더 안내
 
-## 프로젝트 구조
-
+```text
+bosebot/
+├── start.bat, start.sh   실행 파일
+├── web_server.py         웹 화면 서버
+├── web/                  브라우저에 보이는 화면
+├── src/                  답을 찾는 핵심 프로그램
+├── app/                  다른 프로그램과 연결하는 새 API 서버
+├── data/                 질문과 답, 법령 자료
+├── config/, templates/   설정과 답변 문장 틀
+├── tests/                자동 시험
+├── scripts/, deploy/     보조 도구와 서버 배포 설정
+├── docs/                 자세한 문서
+└── archive/              지금은 쓰지 않는 기록
 ```
-bonded-exhibition-chatbot-data/
-├── app/                           # FastAPI 애플리케이션 (신규)
-│   ├── main.py                    # FastAPI app factory + lifespan
-│   ├── config.py                  # pydantic-settings
-│   ├── dependencies.py            # FastAPI Depends() 컨테이너
-│   ├── api/v1/
-│   │   ├── chat.py                # POST /api/v1/chat
-│   │   ├── health.py              # GET /api/v1/health
-│   │   ├── feedback.py            # POST /api/v1/feedback
-│   │   └── admin/                 # stats.py, faq.py, matching.py
-│   ├── models/                    # Pydantic v2 모델
-│   │   ├── chat.py                # ChatRequest, ChatResponse
-│   │   ├── matching.py            # FAQSearchHit, MatchExplanation
-│   │   └── faq.py, intent.py, ...
-│   ├── services/
-│   │   ├── chat_service.py        # 메인 오케스트레이터
-│   │   └── matching/
-│   │       ├── retriever.py       # FAQRetriever — 앙상블 매처 (핵심)
-│   │       ├── fusion.py          # WeightedSumFusion, RRFFusion
-│   │       └── signals/           # keyword, tfidf, bm25, variant, vector
-│   ├── services/nlp/              # preprocessor, classifier, entity_extractor
-│   ├── repositories/              # faq_repo, chat_log_repo, feedback_repo
-│   ├── middleware/                # request_id, error_handler
-│   └── core/                     # errors.py, logging.py, security/
-├── src/                           # 레거시 Flask 소스 (앙상블 신호가 래핑 재사용)
-│   ├── bm25_ranker.py             # BM25Ranker
-│   ├── similarity.py              # TFIDFMatcher
-│   ├── vector_search.py           # VectorSearchEngine
-│   ├── variant_matcher.py         # VariantMatcher
-│   ├── spell_corrector.py         # 오타 교정
-│   ├── synonym_resolver.py        # 동의어 사전
-│   ├── escalation.py              # 에스컬레이션 규칙
-│   └── response_builder_v2.py     # 응답 생성기 v2
-├── data/
-│   ├── faq.json                   # FAQ 55개 (앙상블 키워드 풍부화)
-│   ├── question_variants.json     # 변형 질문 (58개 확장)
-│   └── escalation_rules.json      # 에스컬레이션 5규칙
-├── config/
-│   └── matching.yaml              # 앙상블 가중치 + Confidence 임계값
-├── tests/
-│   ├── unit/                      # FastAPI 단위 테스트
-│   ├── e2e/                       # 정확도 CI 게이트
-│   └── *.py                       # 레거시 테스트 (2,081개)
-├── web_server.py                  # 레거시 Flask 서버
-├── simulator.py                   # 터미널 시뮬레이터
-├── pyproject.toml                 # FastAPI 프로젝트 설정
-├── requirements.txt               # 전체 의존성
-└── docker-compose.yml             # Docker Compose
-```
-
----
-
-## 트러블슈팅
-
-| 증상 | 원인 / 해결 |
-|------|------------|
-| `uvicorn: command not found` | `pip install uvicorn[standard]` 실행 |
-| `Port 8001 already in use` | `uvicorn app.main:app --port 8002` 또는 `taskkill /F /IM python.exe` |
-| `ModuleNotFoundError: fastapi` | venv 활성화 확인: `.\.venv\Scripts\Activate.ps1` |
-| `ModuleNotFoundError: src.*` | 프로젝트 루트에서 실행 필요: `cd bonded-exhibition-chatbot-data` |
-| VectorSignal 경고 로그 | `sentence-transformers` 미설치 시 정상 동작 — 나머지 4개 신호로 매칭. 벡터 검색을 쓰려면 `pip install -r requirements-embeddings.txt` |
-| `JWT_SECRET` 기본값 경고 | `.env`에 `JWT_SECRET=<랜덤 64자>` 추가 |
-| Flask 서버와 포트 충돌 | FastAPI 8001 · Flask 8080으로 분리 운영 |
-| `ANTHROPIC_API_KEY` 미설정 | LLM 폴백 비활성 — FAQ 매칭은 정상 동작 |
-
----
-
-## FAQ 매칭 품질 개선 방법
-
-매칭이 부정확할 때 다음 순서로 점검하세요.
-
-### A. `data/faq.json` — 키워드 보강
-
-```json
-{
-  "id": "AR",
-  "keywords": ["운영인", "운영자", "운영 요건", "참가 자격"]
-}
-```
-
-### B. `data/question_variants.json` — 변형 질문 추가
-
-```json
-{
-  "faq_id": "AR",
-  "variants": ["보세전시장 운영인이 되려면?", "운영인 요건이 뭐야?"]
-}
-```
-
-### C. `config/matching.yaml` — 앙상블 가중치 조정
-
-```yaml
-weights:
-  keyword: 0.15
-  tfidf: 0.20
-  bm25: 0.25
-  variant: 0.15
-  vector: 0.25
-thresholds:
-  high: 0.55
-  medium: 0.35
-```
-
----
-
-## 배포
-
-### gunicorn + nginx (프로덕션)
-
-```bash
-pip install gunicorn uvicorn[standard]
-gunicorn app.main:app -w 2 -k uvicorn.workers.UvicornWorker --bind 0.0.0.0:8001
-```
-
-### systemd 서비스 등록
-
-```bash
-sudo tee /etc/systemd/system/bonded-chatbot.service << 'EOF'
-[Unit]
-Description=Bonded Exhibition Chatbot (FastAPI)
-After=network.target
-
-[Service]
-WorkingDirectory=/opt/bonded-chatbot
-ExecStart=/opt/bonded-chatbot/.venv/bin/gunicorn app.main:app \
-  -w 2 -k uvicorn.workers.UvicornWorker --bind 0.0.0.0:8001
-Restart=always
-RestartSec=5
-Environment=JWT_SECRET=your-secret-here
-Environment=LOG_LEVEL=INFO
-
-[Install]
-WantedBy=multi-user.target
-EOF
-sudo systemctl daemon-reload && sudo systemctl enable --now bonded-chatbot
-```
-
-### 배포 체크리스트
-
-- [ ] `JWT_SECRET` 랜덤 64자로 교체
-- [ ] `DEBUG=false` 확인
-- [ ] 방화벽 8001 포트 오픈 (또는 nginx 80/443 경유)
-- [ ] `logs/` 디렉터리 쓰기 권한 확인
-- [ ] `pip install -r requirements.txt` 완료
-
----
-
-## 핵심 법적 근거
-
-| 법령 | 조문 | 내용 |
-|------|------|------|
-| 관세법 | 제190조 | 보세전시장 정의 |
-| 관세법 | 제161조 | 견본품 반출 (세관장 허가) |
-| 관세법 | 제269조 | 밀수출입죄 |
-| 관세법 | 제183조 | 보세창고 |
-| 관세법 시행령 | 제101조 | 판매용품의 면허전 사용금지 |
-| 관세법 시행령 | 제102조 | 직매된 전시용품의 통관전 반출금지 |
-| 관세법 | 제226조 | 세관장확인 |
-| 관세청 고시 | 제2026-15호 | 보세전시장 운영에 관한 고시 |
-
----
 
 ## 기술 스택
 
-| 분야 | 기술 |
-|------|------|
-| Backend (신규) | Python 3.11, FastAPI, uvicorn, Pydantic v2, structlog |
-| Backend (레거시) | Flask, gunicorn |
-| 앙상블 매칭 | BM25, TF-IDF, 벡터(sentence-transformers), 변형, 키워드 |
-| NLP | 형태소 토크나이저, 동의어 사전, 레벤슈타인 거리 교정 |
-| DB | aiosqlite (비동기 SQLite) |
-| 인증 | JWT (HS256) |
-| 배포 | Docker, docker-compose, nginx |
-| CI/CD | GitHub Actions |
-| 모니터링 | Prometheus, Grafana, Slack 알림 |
-| 테스트 | pytest (단위/통합/E2E) |
+| 분야 | 사용한 것 |
+|---|---|
+| 언어 | Python 3.11 이상 |
+| 서버 | Flask(웹 화면), FastAPI(새 API) |
+| 답 찾기 | 키워드, TF-IDF, BM25, 변형 질문 비교. Sentence Transformers를 설치하면 뜻이 비슷한 질문도 찾습니다. |
+| 저장 | SQLite, JSON 파일 |
+| 배포와 시험 | Docker, GitHub Actions, pytest |
 
----
+## 더 알아보기
+
+| 하고 싶은 일 | 문서 |
+|---|---|
+| 질문과 답을 추가하거나 관리 | [운영 매뉴얼](docs/OPERATIONS.md) |
+| 구조와 API, 정확도 확인 | [기술 문서](docs/TECHNICAL.md) |
+| 개발에 참여 | [개발자 가이드](docs/DEVELOPER.md) |
+| 서버에 올려 여러 명이 사용 | [배포 가이드](docs/DEPLOY_GUIDE.md), [운영 안내서](docs/RUNBOOK.md) |
+
+> 다른 사람이 접속할 수 있는 서버에 올릴 때는 먼저 `.env`에 `JWT_SECRET`과 `ADMIN_USERS`를 넣어야 합니다. 넣지 않으면 누구나 아는 기본 관리자 비밀번호로 실행됩니다.
 
 ## 라이선스
 
-이 프로젝트의 법령 데이터는 법제처 국가법령정보센터 및 관세청 공식 자료를 참고하였습니다.
+[작성 필요] 이 저장소에는 아직 라이선스 파일이 없습니다.
+법령 자료는 법제처 국가법령정보센터와 관세청 공식 자료를 참고했습니다.

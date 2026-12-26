@@ -75,12 +75,12 @@ curl -X POST -H "Authorization: Bearer $ADMIN_TOKEN" \
 
 Prefer this when you do not run the chatbot 24/7. Set
 `LAW_AUTO_UPDATE_ENABLED=false`, then double-click
-`SCHEDULE_LAW_REFRESH.bat` from the repo root. It registers a per-user
+`scripts/windows/SCHEDULE_LAW_REFRESH.bat`. It registers a per-user
 HOURLY task (every 6 hours) that calls
 `scripts/scheduled_refresh.py`. Logs append to
 `logs/law_auto_update.log`.
 
-To remove the task, run `UNSCHEDULE_LAW_REFRESH.bat`.
+To remove the task, run `scripts/windows/UNSCHEDULE_LAW_REFRESH.bat`.
 
 To verify the registration:
 

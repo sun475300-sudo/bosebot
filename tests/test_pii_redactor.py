@@ -32,6 +32,18 @@ class TestPIIRedactor:
         expected = "이름: 김보안, 이메일: [REDACTED_EMAIL], 연락처 [REDACTED_PHONE]"
         assert redactor.redact(text) == expected
 
+    def test_ip_redaction(self, redactor):
+        assert redactor.redact("서버 IP는 192.168.0.1입니다.") == "서버 IP는 [REDACTED_IP]입니다."
+        assert redactor.redact("접속 1.2.3.4.") == "접속 [REDACTED_IP]."
+
+    def test_url_redaction(self, redactor):
+        text = "자세한 내용은 https://example.com/a?b=1 를, http://www.test.co.kr에서 확인"
+        assert redactor.redact(text) == "자세한 내용은 [REDACTED_URL] 를, [REDACTED_URL]에서 확인"
+
+    def test_dotted_numbers_that_are_not_ip(self, redactor):
+        for text in ("2026.12.26 시행", "버전 1.2.3", "항목 1.2.3.4.5", "999.1.1.1"):
+            assert redactor.redact(text) == text
+
     def test_disabled_redactor(self):
         redactor = PIIRedactor(enabled=False)
         text = "내 번호 010-1234-5678"
